@@ -14,7 +14,7 @@ window.SITE = {
   jmp: "https://papers.mohameddhiahammami.com/JMP2026Hammami.pdf",
   links: {
     "GitHub": "https://github.com/MedDhia/",
-    "Maxwell profile": "https://www.maxwell.syr.edu/academics/political-science/people/students"
+    "LinkedIn": "https://www.linkedin.com/in/meddhiahammami/"
   }
 };
 
