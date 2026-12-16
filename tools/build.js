@@ -1,6 +1,6 @@
 /* Builds the search-engine version of the site from assets/js/data.js.
    Run from the site folder after editing data.js:   node tools/build.js
-   It (1) writes a page for each paper in papers/ with Google Scholar tags,
+   It (1) writes a page for each paper in papers/ (no PDF links and no Google Scholar tags),
    (2) refreshes the <head> of every page (description, link previews, structured data),
    (3) writes sitemap.xml and robots.txt, and
    (4) pre-renders every page so its content is in the HTML (needs Playwright). */
@@ -43,7 +43,7 @@ const PAGES = {
     knowsAbout: ["Comparative politics", "Security studies", "Inequality", "Political elites", "Revolution", "Social network analysis", "Tunisia", "Middle East and North Africa"],
     sameAs: Object.entries(SITE.links).filter(([k]) => !/maxwell/i.test(k)).map(([, u]) => u)
   })}\n</script>` },
-  "papers.html": { title: `Papers · ${SITE.name}`, desc: `Working papers by ${SITE.name} on inequality, elites, revolution, political trust and elite networks, with abstracts and PDFs.` },
+  "papers.html": { title: `Papers · ${SITE.name}`, desc: `Working papers by ${SITE.name} on inequality, elites, revolution, political trust and elite networks, with abstracts.` },
   "dissertation.html": { title: `Dissertation · ${SITE.name}`, desc: `${SITE.name}'s dissertation: why revolutions that promise a more egalitarian order so often end in restored hierarchy, with evidence from Tunisia.` },
   "data.html": { title: `Data · ${SITE.name}`, desc: `Original datasets and R packages by ${SITE.name} on elites, censuses and subnational inequality.` },
   "news.html": { title: `News · ${SITE.name}`, desc: `Conferences, workshops and talks where ${SITE.name} presented research.` },
@@ -61,20 +61,15 @@ fs.mkdirSync(path.join(ROOT, "papers"), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, "papers"))) if (f.endsWith(".html")) fs.unlinkSync(path.join(ROOT, "papers", f));
 for (const p of list) {
   const title = p.title.replace(/^Paper One \(JMP\):\s*/, ""), url = `${BASE}papers/${p.page}.html`;
-  const scholar = [
-    ["citation_title", title], ["citation_author", "Hammami, Mohamed Dhia"], ["citation_publication_date", YEAR],
-    ["citation_technical_report_institution", "Syracuse University"], ["citation_language", "en"],
-    ...(p.pdf ? [["citation_pdf_url", p.pdf]] : []), ["citation_abstract_html_url", url]
-  ].map(([n, v]) => `\n<meta name="${n}" content="${esc(v)}">`).join("");
   const ld = `\n<script type="application/ld+json">\n${json({
     "@context": "https://schema.org", "@type": "ScholarlyArticle", headline: title, name: title,
-    author: person, datePublished: YEAR, abstract: p.abstract, url, ...(p.pdf ? { sameAs: p.pdf } : {}),
+    author: person, datePublished: YEAR, abstract: p.abstract, url,
     sourceOrganization: { "@type": "CollegeOrUniversity", name: "Syracuse University" }
   })}\n</script>`;
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
-${head({ title: `${title} · ${SITE.name}`, desc: short(p.abstract), url, type: "article", base: "../", extra: scholar + ld })}
+${head({ title: `${title} · ${SITE.name}`, desc: short(p.abstract), url, type: "article", base: "../", extra: ld })}
 </head>
 <body>
 <div id="header"></div>
@@ -84,7 +79,7 @@ ${head({ title: `${title} · ${SITE.name}`, desc: short(p.abstract), url, type: 
 <p class="byline"><a href="index.html">${esc(SITE.name)}</a> · Syracuse University · ${p.jmp ? "Job market paper" : "Working paper"}, ${YEAR}</p>
 ${p.presented ? `<p class="muted">Presented at: ${esc(p.presented)}</p>\n` : ""}${p.note ? `<p class="muted">${esc(p.note)}</p>\n` : ""}${p.published ? `<p>${p.published.url ? `<a href="${esc(p.published.url)}">${esc(p.published.label)}</a>` : esc(p.published.label)}</p>\n` : ""}<h2>Abstract</h2>
 <p class="abstract">${esc(p.abstract)}</p>
-${p.pdf ? `<p><a class="button" href="${esc(p.pdf)}">Download PDF</a></p>\n` : ""}</main>
+</main>
 <div id="footer"></div>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/main.js"></script>

@@ -51,7 +51,7 @@
     : `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(S.name)}"><rect width="100" height="100" fill="#eef2f4"/><text x="50" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#1f5f8b">${esc(S.short)}</text></svg>`);
   fill("name", esc(S.name));
   fill("role", `${esc(S.role)}<br>${esc(S.affiliation)}`);
-  fill("contact", [`<a href="mailto:${esc(S.email)}">Email</a>`, `<a href="${esc(S.jmp)}">Job market paper (PDF)</a>`,
+  fill("contact", [`<a href="mailto:${esc(S.email)}">Email</a>`, `<a href="${esc(S.jmp)}">Job market paper</a>`,
     ...Object.entries(S.links).map(([k, u]) => `<a href="${esc(u)}">${esc(k)}</a>`)].join(""));
   fill("address", S.address.map(esc).join("<br>") + `<br><a href="mailto:${esc(S.email)}">${esc(S.emailShown)}</a>`);
   fill("themes", THEMES.map(t => `<a class="theme" href="${esc(t.href)}"><div class="img">${themeImg(t)}</div><h3>${esc(t.title)}</h3><p>${esc(t.short)}</p></a>`).join(""));
@@ -61,7 +61,6 @@
     <h3>${p.page ? `<a href="${esc(pageUrl(p))}">${esc(p.title)}</a>` : p.pdf ? `<a href="${esc(p.pdf)}">${esc(p.title)}</a>` : esc(p.title)}</h3>
     ${p.presented ? `<p class="muted pres">Presented at: ${esc(p.presented)}</p>` : ""}
     <details><summary>Abstract</summary><p>${esc(p.abstract)}</p></details>
-    ${p.pdf ? `<p class="pdf"><a href="${esc(p.pdf)}">[PDF]</a></p>` : ""}
   </article>`;
   fill("papers", (window.PAPERS || []).map(paper).join(""));
   fill("publications", (window.PUBLICATIONS || []).map(p => `<article class="paper pub">
@@ -70,7 +69,7 @@
   </article>`).join(""));
   fill("chapters", (window.CHAPTERS || []).map(c => `<article class="paper">
     <h3>${c.page ? `<a href="${esc(pageUrl(c))}">${esc(c.title)}</a>` : c.pdf ? `<a href="${esc(c.pdf)}">${esc(c.title)}</a>` : esc(c.title)}</h3>
-    <p>${esc(c.abstract)}</p>${c.pdf ? `<p class="pdf"><a href="${esc(c.pdf)}">[PDF]</a></p>` : ""}</article>`).join(""));
+    <p>${esc(c.abstract)}</p></article>`).join(""));
 
   /* Data */
   fill("packages", (window.PACKAGES || []).map(p => `<div class="item">${p.logo ? `<img class="logo" src="${esc(p.logo)}" alt="${esc(p.name)} logo">` : ""}<div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></div></div>`).join(""));
