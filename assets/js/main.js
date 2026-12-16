@@ -60,6 +60,8 @@
   const paper = p => `<article class="paper">
     <h3>${p.page ? `<a href="${esc(pageUrl(p))}">${esc(p.title)}</a>` : p.pdf ? `<a href="${esc(p.pdf)}">${esc(p.title)}</a>` : esc(p.title)}</h3>
     ${p.presented ? `<p class="muted pres">Presented at: ${esc(p.presented)}</p>` : ""}
+    ${p.note ? `<p class="muted pres">${esc(p.note)}</p>` : ""}
+    ${p.published ? `<p class="pres">${p.published.url ? `<a href="${esc(p.published.url)}">${esc(p.published.label)}</a>` : esc(p.published.label)}</p>` : ""}
     <details><summary>Abstract</summary><p>${esc(p.abstract)}</p></details>
     ${p.pdf ? `<p class="pdf"><a href="${esc(p.pdf)}">[PDF]</a></p>` : ""}
   </article>`;

@@ -82,7 +82,7 @@ ${head({ title: `${title} · ${SITE.name}`, desc: short(p.abstract), url, type: 
 <p class="back"><a href="${p.jmp ? "dissertation.html" : "papers.html"}">← ${p.jmp ? "Dissertation" : "All papers"}</a></p>
 <h1>${esc(title)}</h1>
 <p class="byline"><a href="index.html">${esc(SITE.name)}</a> · Syracuse University · ${p.jmp ? "Job market paper" : "Working paper"}, ${YEAR}</p>
-${p.presented ? `<p class="muted">Presented at: ${esc(p.presented)}</p>\n` : ""}<h2>Abstract</h2>
+${p.presented ? `<p class="muted">Presented at: ${esc(p.presented)}</p>\n` : ""}${p.note ? `<p class="muted">${esc(p.note)}</p>\n` : ""}${p.published ? `<p>${p.published.url ? `<a href="${esc(p.published.url)}">${esc(p.published.label)}</a>` : esc(p.published.label)}</p>\n` : ""}<h2>Abstract</h2>
 <p class="abstract">${esc(p.abstract)}</p>
 ${p.pdf ? `<p><a class="button" href="${esc(p.pdf)}">Download PDF</a></p>\n` : ""}</main>
 <div id="footer"></div>
