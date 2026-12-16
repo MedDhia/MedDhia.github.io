@@ -104,6 +104,16 @@ ${urls.map(u => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join(
 `);
 fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: ${BASE}sitemap.xml\n`);
 
+/* Version the CSS and JS links so browsers fetch the new files after each change */
+const crypto = require("crypto");
+const ver = f => crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 8);
+const ASSETS = ["assets/js/data.js", "assets/js/main.js", "assets/css/style.css"];
+const stamp = file => {
+  const f = path.join(ROOT, file); let html = fs.readFileSync(f, "utf8");
+  for (const a of ASSETS) html = html.replace(new RegExp(`(["'])${a.replace(/[.]/g, "\\.")}(\\?v=[0-9a-f]+)?\\1`, "g"), `$1${a}?v=${ver(a)}$1`);
+  fs.writeFileSync(f, html);
+};
+
 /* 4. Pre-render every page so crawlers see the content without running JavaScript */
 (async () => {
   let chromium;
@@ -111,6 +121,7 @@ fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisall
   const browser = await chromium.launch(), page = await browser.newPage();
   const files = [...Object.keys(PAGES), ...list.map(p => `papers/${p.page}.html`)];
   for (const file of files) {
+    stamp(file);
     const f = path.join(ROOT, file), errors = [];
     page.removeAllListeners("pageerror"); page.on("pageerror", e => errors.push(e.message));
     await page.goto("file://" + f, { waitUntil: "load" });
