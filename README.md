@@ -11,7 +11,7 @@ A plain static site with six pages (About me, Papers, Dissertation, Data, Public
 - **Colours and fonts:** the top of `assets/css/style.css`.
 
 ## Publishing on GitHub Pages
-The site is published from the `main` branch of `MedDhia/MedDhia.github.io` at https://meddhia.github.io. In the repository, open Settings → Pages and deploy from `main`, `/ (root)`. The PDF links point to `papers.mohameddhiahammami.com` and keep working as they are.
+The site is published from the `main` branch of `MedDhia/MedDhia.github.io` at https://mohameddhiahammami.com (https://meddhia.github.io redirects there). The `CNAME` file holds the custom domain; do not delete it. The PDF links point to `papers.mohameddhiahammami.com`, which has its own DNS record and keeps working as it is.
 
 ## Preview locally
 ```bash
