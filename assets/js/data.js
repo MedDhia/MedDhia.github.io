@@ -37,7 +37,8 @@ window.PUBLICATIONS = [
     venue: "Qualitative & Multi-Method Research",
     details: "23 (2): 57–60",
     url: "https://doi.org/10.5281/zenodo.17672113",
-    note: "Short version of “Sample Elites: A Network-Based Approach”, from the 2025 Emerging Methodologists Workshop symposium."
+    note: "Short version of {Sample Elites: A Network-Based Approach}, from the 2025 Emerging Methodologists Workshop symposium.",
+    noteLink: "papers/sample-elites.html"   /* the text in {braces} links here */
   }
 ];
 

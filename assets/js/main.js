@@ -68,7 +68,7 @@
   fill("papers", (window.PAPERS || []).map(paper).join(""));
   fill("publications", (window.PUBLICATIONS || []).map(p => `<article class="paper pub">
     <p>${esc(p.authors)}. ${esc(p.year)}. “${p.url ? `<a href="${esc(p.url)}">${esc(p.title)}</a>` : esc(p.title)}.” <i>${esc(p.venue)}</i>${p.details ? " " + esc(p.details) : ""}.</p>
-    ${p.note ? `<p class="muted pres">${esc(p.note)}</p>` : ""}
+    ${p.note ? `<p class="muted pres">${esc(p.note).replace(/\{(.+?)\}/, (_, t) => p.noteLink ? `“<a href="${esc(p.noteLink)}">${t}</a>”` : `“${t}”`)}</p>` : ""}
   </article>`).join(""));
   fill("chapters", (window.CHAPTERS || []).map(c => `<article class="paper">
     <h3>${c.page ? `<a href="${esc(pageUrl(c))}">${esc(c.title)}</a>` : c.pdf ? `<a href="${esc(c.pdf)}">${esc(c.title)}</a>` : esc(c.title)}</h3>
