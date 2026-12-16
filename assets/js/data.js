@@ -360,5 +360,5 @@ window.NEWS = [
   {"date": "2026-05-21", "dateText": "May 20–22, 2026", "event": "Yale FDS Workshop: AI for Social Science Research Methods", "place": "Yale University, New Haven, CT", "title": "Agentic Retrieval Models for Elite Network Data Collection: Application to the Israeli Case", "text": "Presented a poster on using agentic retrieval for network data collection.", "photos": [{"src": "assets/img/news/yalefds2026-poster.jpg", "caption": "With my poster on agentic retrieval for elite network data collection"}, {"src": "assets/img/news/yalefds2026-session.jpg", "caption": "Day 1 of the Yale FDS workshop"}, {"src": "assets/img/news/yalefds2026-view.jpg", "caption": "View from the Kline Tower over campus"}]},
   { date: "", event: "APSA Annual Meeting", title: "Assassination During Transition", photos: [] },
   { date: "", event: "PSRW", title: "Assassination During Transition", photos: [] },
-  { date: "", event: "POMEPS Workshop", title: "Gender Informational Inequality in Elite Networks", photos: [] }
+  { date: "2025-03-21", dateText: "March 21, 2025", event: "POMEPS Virtual Research Workshop", place: "Online", title: "Gender Informational Inequality in Elite Networks", link: "papers.html", text: "Presented an early version of this paper.", photos: [] }
 ];
