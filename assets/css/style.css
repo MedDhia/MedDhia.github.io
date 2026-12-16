@@ -222,3 +222,6 @@ nav.main{gap:1.3rem}
 .paper-page h2{font-size:1.15rem;margin-top:1.6rem}
 .paper-page .abstract{max-width:72ch}
 .button{display:inline-block;margin-top:.6rem;padding:.55rem 1rem;border:1px solid currentColor;border-radius:4px;text-decoration:none}
+
+.psec{margin-top:2rem}
+.pub p{margin:0 0 .3rem}

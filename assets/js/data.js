@@ -28,6 +28,19 @@ window.THEMES = [
     short: "What happens after revolutions: how the upper class votes, how propagandists adapt and how violence shapes transitions." }
 ];
 
+/* Publications, newest first. */
+window.PUBLICATIONS = [
+  {
+    authors: "Hammami, Mohamed Dhia",
+    year: "2025",
+    title: "A Network-Based Approach to Elite Interview Sampling",
+    venue: "Qualitative & Multi-Method Research",
+    details: "23 (2): 57–60",
+    url: "https://doi.org/10.5281/zenodo.17672113",
+    note: "Short version of “Sample Elites: A Network-Based Approach”, from the 2025 Emerging Methodologists Workshop symposium."
+  }
+];
+
 /* Working papers, in display order.
    page: the address of the paper's own page (papers/<page>.html), which Google Scholar reads.
    Optional: presented, note, published: { label, url }. */
