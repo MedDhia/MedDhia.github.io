@@ -44,7 +44,7 @@ window.PUBLICATIONS = [
 
 /* Working papers, in display order.
    page: the address of the paper's own page (papers/<page>.html), which Google Scholar reads.
-   Optional: presented, note, published: { label, url }. */
+   Optional: presented; note and published: { label, url } (shown only on the paper's own page). */
 window.PAPERS = [
   {
     title: "A Democracy Entre-Nous: Upper-Class Vote After Revolution",
