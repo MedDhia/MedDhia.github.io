@@ -6,13 +6,15 @@
   /* Shared header & footer */
   const PAGES = [["index.html","About me"],["papers.html","Papers"],["dissertation.html","Dissertation"],["data.html","Data"],["news.html","News"],["engagement.html","Public engagement"]];
   const here = location.pathname.split("/").pop() || "index.html";
-  $("#header").outerHTML = `<a class="skip" href="#main">Skip to content</a>
+  const pageUrl = p => `papers/${p.page}.html`;
+  /* Pages are pre-rendered by tools/build.js; the header and footer are only injected when missing. */
+  if ($("#header")) $("#header").outerHTML = `<a class="skip" href="#main">Skip to content</a>
   <header class="site"><div class="wrap">
     <a class="brand" href="index.html">${esc(S.name)}</a>
     <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
     <nav class="main" id="nav">${PAGES.map(([h, t]) => `<a href="${h}"${h === here ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
   </div></header>`;
-  $("#footer").outerHTML = `<footer class="site"><div class="wrap">
+  if ($("#footer")) $("#footer").outerHTML = `<footer class="site"><div class="wrap">
     <span>© ${new Date().getFullYear()} ${esc(S.name)}</span>
     <span><a href="mailto:${esc(S.email)}">${esc(S.emailShown)}</a> · ${esc(S.location)}</span>
   </div></footer>`;
@@ -56,14 +58,14 @@
 
   /* Papers & dissertation chapters */
   const paper = p => `<article class="paper">
-    <h3>${p.pdf ? `<a href="${esc(p.pdf)}">${esc(p.title)}</a>` : esc(p.title)}</h3>
+    <h3>${p.page ? `<a href="${esc(pageUrl(p))}">${esc(p.title)}</a>` : p.pdf ? `<a href="${esc(p.pdf)}">${esc(p.title)}</a>` : esc(p.title)}</h3>
     ${p.presented ? `<p class="muted pres">Presented at: ${esc(p.presented)}</p>` : ""}
     <details><summary>Abstract</summary><p>${esc(p.abstract)}</p></details>
     ${p.pdf ? `<p class="pdf"><a href="${esc(p.pdf)}">[PDF]</a></p>` : ""}
   </article>`;
   fill("papers", (window.PAPERS || []).map(paper).join(""));
   fill("chapters", (window.CHAPTERS || []).map(c => `<article class="paper">
-    <h3>${c.pdf ? `<a href="${esc(c.pdf)}">${esc(c.title)}</a>` : esc(c.title)}</h3>
+    <h3>${c.page ? `<a href="${esc(pageUrl(c))}">${esc(c.title)}</a>` : c.pdf ? `<a href="${esc(c.pdf)}">${esc(c.title)}</a>` : esc(c.title)}</h3>
     <p>${esc(c.abstract)}</p>${c.pdf ? `<p class="pdf"><a href="${esc(c.pdf)}">[PDF]</a></p>` : ""}</article>`).join(""));
 
   /* Data */
