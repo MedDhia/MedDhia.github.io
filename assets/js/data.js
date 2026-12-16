@@ -65,7 +65,7 @@ window.PAPERS = [
   {
     title: "Assassination in Transition",
     page: "assassination-during-transition",
-    presented: "Political Science Brown Bag, Syracuse University (2022); Violence, Instability and Peace (VIP) Workshop (2023); MPSA (2023, 2024); Just Research (2024); MESA (2024); Virtual APSA (2025); PSRW, Syracuse University",
+    presented: "Political Science Brown Bag, Syracuse University (2022); Violence, Instability and Peace (VIP) Workshop (2023); MPSA (2024); Just Research (2024); MESA (2024); Virtual APSA (2025); PSRW, Syracuse University",
     abstract: "How do political assassinations affect institutional trust in young democracies? Do citizens rally around state institutions or follow elite accountability cues? I argue that where few citizens identify with parties, the fear that elites express across party lines outweighs the blame they assign and raises trust in protective institutions. I test it with the assassination of the Tunisian opposition leader Chokri Belaid on February 6, 2013, which fell between two national surveys (N = 2,399) while opposition elites unanimously blamed the ruling Islamist party. Comparing respondents interviewed before and after the killing, I find that trust in the cabinet, parliament, and police, all controlled by the accused party, rose by 0.46, 0.23, and 0.32 points on a four-point scale, whereas trust in the army did not change. Later survey pairs rule out a questionnaire artifact for the police and the parliament, and the rally was weaker among partisans and university graduates."
   },
   {
@@ -326,8 +326,6 @@ window.NEWS = [
       { src: "assets/img/news/icpsr2024-theatre.jpg", caption: "The State Theatre, Ann Arbor" }
     ] },
   { date: "2023-04", dateText: "April 13–16, 2023", event: "80th MPSA Annual Conference", place: "Chicago, IL",
-    title: "Assassination in Transition",
-    link: "papers.html",
     text: "",
     photos: [
       { src: "assets/img/news/mpsa2023-badge.jpg", caption: "My badge for the 80th MPSA Annual Conference, Chicago", pos: "center 40%" },
@@ -354,7 +352,7 @@ window.NEWS = [
   {"date": "2023-10-19", "dateText": "October 19, 2023", "event": "Invited talk", "place": "Storrs, CT", "title": "University of Connecticut", "photos": []},
   {"date": "2023", "event": "Invited talk", "place": "Johannesburg, South Africa", "title": "University of Johannesburg", "photos": []},
   {"date": "2023", "event": "Invited talk", "place": "Claremont, CA", "title": "Scripps College", "photos": []},
-  {"date": "2024-04-04", "dateText": "April 4–7, 2024", "event": "MPSA Annual Conference", "place": "Chicago, IL", "title": "81st MPSA Annual Conference", "photos": []},
+  {"date": "2024-04-04", "dateText": "April 4–7, 2024", "event": "81st MPSA Annual Conference", "place": "Chicago, IL", "title": "Assassination in Transition", "photos": [], "link": "papers.html", "text": "Presented an early version of this paper."},
   {"date": "2024-05-09", "dateText": "May 9, 2024", "event": "Just Research Conference", "place": "Online", "title": "Assassination in Transition", "link": "papers.html", "photos": [{"src": "assets/img/news/justresearch2024-zoom.jpg", "caption": "Presenting online at the Just Research Conference"}], "text": "Presented an early version of this paper, titled “Political Assassination, Elite Cues, and Trust in Civilian and Security Institutions: Quasi-Experiment from Tunisia”."},
   {"date": "2024-09-05", "dateText": "September 5–8, 2024", "event": "APSA Annual Meeting & Exhibition", "place": "Philadelphia, PA", "titles": ["Gendered Informational Inequality in Elite Networks: Evidence from Tunisia", "Can Religious Messaging Reduce Anti-Immigrant Sentiment? Experimental Evidence from Tunisia (with Sharan Grewal)"], "link": "papers.html", "text": "Presented early versions of two papers and joined the roundtable “Field Research and Its Challenges in the MENA Region”.", "photos": [{"src": "assets/img/news/apsa2024-presenting.jpg", "caption": "Presenting my paper on gender informational inequality in elite networks"}, {"src": "assets/img/news/apsa2024-cityhall.jpg", "caption": "Philadelphia City Hall"}, {"src": "assets/img/news/apsa2024-street.jpg", "caption": "View of downtown Philadelphia"}]},
   {"date": "2024-11-11", "dateText": "November 11–16, 2024", "event": "MESA Annual Meeting", "place": "Online", "title": "Assassination in Transition", "link": "papers.html", "text": "Presented an early version of this paper. I also organized, chaired and served as discussant for the panel “Tunisian Politics Beyond and After Exceptionalism”, and chaired the panel “(Post)Colonial Violence”.", "photos": []},
