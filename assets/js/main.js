@@ -4,17 +4,20 @@
   const fill = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 
   /* Shared header & footer */
-  const PAGES = [["index.html","About me"],["papers.html","Papers"],["dissertation.html","Dissertation"],["data.html","Data"],["news.html","News"],["engagement.html","Public engagement"]];
+  const PAGES = [["index.html","About me"],["papers.html","Papers"],["dissertation.html","Dissertation"],["data.html","Data"],["news.html","News"]];
   const here = location.pathname.split("/").pop() || "index.html";
   const pageUrl = p => `papers/${p.page}.html`;
-  /* Pages are pre-rendered by tools/build.js; the header and footer are only injected when missing. */
-  if ($("#header")) $("#header").outerHTML = `<a class="skip" href="#main">Skip to content</a>
+  /* Pages are pre-rendered by tools/build.js; the header and footer are rebuilt each time so menu changes reach every page. */
+  const oldSkip = $("#header") ? null : $(".skip"); if (oldSkip) oldSkip.remove();
+  const hdr = $("#header") || $("header.site");
+  if (hdr) hdr.outerHTML = `<a class="skip" href="#main">Skip to content</a>
   <header class="site"><div class="wrap">
     <a class="brand" href="index.html">${esc(S.name)}</a>
     <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
     <nav class="main" id="nav">${PAGES.map(([h, t]) => `<a href="${h}"${h === here ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
   </div></header>`;
-  if ($("#footer")) $("#footer").outerHTML = `<footer class="site"><div class="wrap">
+  const ftr = $("#footer") || $("footer.site");
+  if (ftr) ftr.outerHTML = `<footer class="site"><div class="wrap">
     <span>© ${new Date().getFullYear()} ${esc(S.name)}</span>
     <span><a href="mailto:${esc(S.email)}">${esc(S.emailShown)}</a> · ${esc(S.location)}</span>
   </div></footer>`;
@@ -74,31 +77,6 @@
 
   /* Data */
   fill("packages", (window.PACKAGES || []).map(p => `<div class="item">${p.logo ? `<img class="logo" src="${esc(p.logo)}" alt="${esc(p.name)} logo">` : ""}<div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></div></div>`).join(""));
-  /* Public engagement */
-  const E = window.ENGAGE;
-  if (E && document.getElementById("press-list")) {
-    const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    const fmt = d => { if (!d) return ""; const [y, m, day] = d.split("-"); return [day ? +day : "", m ? MON[+m - 1] : "", y].filter(Boolean).join(" "); };
-    const newest = list => [...list].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    const lang = x => x.lang ? ` <span class="lang" title="Language">${esc(x.lang)}</span>` : "";
-    const rtl = x => x.lang === "AR" ? ' dir="rtl" lang="ar"' : "";
-    const also = x => x.also ? `<span class="also">Also: ${x.also.map(a => `<a href="${esc(a.url)}">${esc(a.label)}</a>`).join(" · ")}</span>` : "";
-    const card = x => `<div class="icard">
-      <span class="vout">${esc(x.outlet)}${lang(x)}</span>
-      <a class="ititle" href="${esc(x.url)}"${rtl(x)}>${esc(x.title)}</a>
-      <span class="muted">${[x.by, fmt(x.date)].filter(Boolean).map(esc).join(" · ")}</span>${also(x)}</div>`;
-    fill("writing-list", newest(E.writing).map(card).join(""));
-    fill("interviews-list", newest(E.interviews).map(x => card({ ...x, by: x.by ? "With " + x.by : "" })).join(""));
-    fill("videos", E.videos.map(v => `<a class="video" href="https://www.youtube.com/watch?v=${esc(v.id)}">
-      <span class="vthumb"><img src="assets/img/video/${esc(v.id)}.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
-      <span class="vout">${esc(v.outlet)}</span><span class="vtitle">${esc(v.title)}</span></a>`).join(""));
-    const row = x => `<li><time>${fmt(x.date)}</time><span><a href="${esc(x.url)}">${esc(x.title)}</a><small>${esc(x.outlet)}${x.note ? " · " + esc(x.note) : ""}</small>${also(x)}</span></li>`;
-    fill("podcasts-list", newest(E.podcasts).map(row).join(""));
-    const press = newest(E.press), years = [...new Set(press.map(p => p.date.slice(0, 4)))];
-    fill("press-list", years.map(y => `<h3 class="pyear">${y}</h3><ul class="press">${press.filter(p => p.date.startsWith(y)).map(p =>
-      `<li><time>${fmt(p.date).replace(" " + y, "").replace(y, "")}</time><span><b>${esc(p.outlet)}</b>${lang(p)}<a href="${esc(p.url)}"${rtl(p)}>${esc(p.title)}</a>${p.by ? `<small>By ${esc(p.by)}</small>` : ""}</span></li>`).join("")}</ul>`).join(""));
-  }
-
   /* News */
   if (window.NEWS && document.getElementById("news-feed")) {
     const MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];

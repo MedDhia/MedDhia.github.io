@@ -47,7 +47,6 @@ const PAGES = {
   "dissertation.html": { title: `Dissertation · ${SITE.name}`, desc: `${SITE.name}'s dissertation: why revolutions that promise a more egalitarian order so often end in restored hierarchy, with evidence from Tunisia.` },
   "data.html": { title: `Data · ${SITE.name}`, desc: `Original datasets and R packages by ${SITE.name} on elites, censuses and subnational inequality.` },
   "news.html": { title: `News · ${SITE.name}`, desc: `Conferences, workshops and talks where ${SITE.name} presented research.` },
-  "engagement.html": { title: `Public engagement · ${SITE.name}`, desc: `${SITE.name}'s writing, interviews, videos, podcasts and press coverage on Tunisian and Middle Eastern politics.` }
 };
 for (const [file, p] of Object.entries(PAGES)) {
   const f = path.join(ROOT, file), html = fs.readFileSync(f, "utf8");
@@ -121,7 +120,7 @@ const stamp = file => {
     page.removeAllListeners("pageerror"); page.on("pageerror", e => errors.push(e.message));
     await page.goto("file://" + f, { waitUntil: "load" });
     if (errors.length) throw new Error(`${file}: ${errors.join("; ")}`);
-    const out = (await page.evaluate(() => document.documentElement.outerHTML)).replace(/\s+<\/body>/, "\n</body>");
+    const out = (await page.evaluate(() => document.documentElement.outerHTML)).replace(/\s+<\/body>/, "\n</body>").replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, "\n\n");
     fs.writeFileSync(f, "<!DOCTYPE html>\n" + out + "\n");
   }
   await browser.close();
