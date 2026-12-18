@@ -120,22 +120,22 @@ fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisall
     if (r.status !== 0) throw new Error("research map: " + (r.stdout + r.stderr).trim());
     return r.stdout.trim();
   };
-  /* second map: groups found by clustering the words of the titles and abstracts (cluster.py) */
-  const groups = run([path.join(RM, "cluster.py"), path.join(RM, "papers.yaml"), path.join(RM, "themes.yaml"), path.join(RM, "themes-auto.yaml")]);
-  for (const [themes, out] of [["themes.yaml", "research-map.js"], ["themes-auto.yaml", "research-map-auto.js"]]) {
+  /* second map: each paper in the APSA division whose vocabulary it uses most (apsa.py) */
+  const groups = run([path.join(RM, "apsa.py"), path.join(RM, "papers.yaml"), path.join(RM, "themes.yaml"), path.join(RM, "themes-apsa.yaml")]);
+  for (const [themes, out] of [["themes.yaml", "research-map.js"], ["themes-apsa.yaml", "research-map-apsa.js"]]) {
     const tmp = fs.mkdtempSync(path.join(require("os").tmpdir(), "rmap-"));
     const msg = run([path.join(RM, "build.py"), "--papers", path.join(RM, "papers.yaml"), "--themes", path.join(RM, themes), "--out", tmp]);
     fs.copyFileSync(path.join(tmp, "research-map.js"), path.join(ROOT, "assets", "js", out));
     fs.rmSync(tmp, { recursive: true, force: true });
     console.log(`Research map (${themes}): ` + msg.split(" -> ")[0]);
   }
-  console.log("Clusters: " + groups);
+  console.log("APSA divisions: " + groups);
 }
 
 /* Version the CSS and JS links so browsers fetch the new files after each change */
 const crypto = require("crypto");
 const ver = f => crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 8);
-const ASSETS = ["assets/js/data.js", "assets/js/main.js", "assets/js/research-map.js", "assets/js/research-map-auto.js", "assets/css/style.css"];
+const ASSETS = ["assets/js/data.js", "assets/js/main.js", "assets/js/research-map.js", "assets/js/research-map-apsa.js", "assets/css/style.css"];
 const stamp = file => {
   const f = path.join(ROOT, file); let html = fs.readFileSync(f, "utf8");
   for (const a of ASSETS) html = html.replace(new RegExp(`(["'])${a.replace(/[.]/g, "\\.")}(\\?v=[0-9a-f]+)?\\1`, "g"), `$1${a}?v=${ver(a)}$1`);

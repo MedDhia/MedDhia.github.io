@@ -80,11 +80,11 @@
   <p class="muted map-note">Each dot is a paper, placed in the themes it belongs to. Point at a dot for its title and related papers, or click it for the abstract.</p>
   <div data-research-map=""></div>
   <script src="assets/js/research-map.js?v=7f62b086"></script>
-  <h3 class="map-sub">Grouped by algorithm</h3>
-  <p class="muted map-note">The same papers, grouped by their words alone: papers that share distinctive words in their titles and abstracts end up together, and each group is named after the words that set it apart.</p>
+  <h3 class="map-sub">By APSA division</h3>
+  <p class="muted map-note">The same papers, each placed in the APSA division whose vocabulary its title and abstract use most.</p>
   <div data-research-map=""></div>
-  <script src="assets/js/research-map-auto.js?v=6b85a7c8"></script>
-  <p class="muted map-credit">Maps made with <a href="https://github.com/xuyiqing/research-map">research-map</a> by Yiqing Xu. The second map groups papers by TF-IDF word weights and average-linkage clustering, with the number of groups chosen by silhouette score.</p>
+  <script src="assets/js/research-map-apsa.js?v=254d14ee"></script>
+  <p class="muted map-credit">Maps made with <a href="https://github.com/xuyiqing/research-map">research-map</a> by Yiqing Xu. In the second map, each paper is scored against a short vocabulary for each of eleven APSA divisions and placed in its best match; divisions with fewer than two papers are dropped and their papers reassigned.</p>
 </section>
 </main>
 <footer class="site"><div class="wrap">

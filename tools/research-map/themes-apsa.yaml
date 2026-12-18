@@ -1,0 +1,23 @@
+# Written by apsa.py from papers.yaml: each paper in the APSA division whose vocabulary it uses most.
+# Do not edit; change DIVISIONS in apsa.py, or edit themes.yaml for the hand-made map.
+layout: bubbles
+timeline: switch
+
+themes:
+  - name: "Class and Inequality"
+    color: '#1f5f8b'
+    papers: [gender-informational-inequality, distributive-performance-and-trust, intramural-extramural-divide, founding-elections-after-civil-war, long-run]
+  - name: "Democracy & Autocracy"
+    color: '#a0522d'
+    papers: [propagandists-after-revolution, power-diversification-and-elite-survival, cost-inequality-persistence]
+  - name: "Political Organizations and Parties"
+    color: '#5f7f3a'
+    papers: [democracy-entre-nous, blaming-parties-for-inequality, assassination-during-transition]
+  - name: "Qualitative Methods"
+    color: '#6a5a9a'
+    papers: [qmmr2025-sampling, sample-elites]
+
+add:
+  - [sample-elites, qmmr2025-sampling, "short version of the same paper"]
+
+ignore_words: [argue, article, data, evidence, find, paper, political, politics, tunisia, tunisian, tunisias]
