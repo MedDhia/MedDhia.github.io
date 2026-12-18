@@ -231,3 +231,4 @@ nav.main{gap:1.3rem}
 .map-credit{font-size:.8rem;margin-top:.6rem}
 /* map only: hide the Map · Timeline switch */
 [data-research-map] .rmap-views{display:none!important}
+.map-sub{font-size:1.15rem;font-weight:400;margin:2.2rem 0 .4rem}

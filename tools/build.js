@@ -115,19 +115,27 @@ fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisall
   if (PUBLICATIONS.length > 1) throw new Error("tools/build.js: give each publication its own key in the research map");
   fs.writeFileSync(path.join(RM, "papers.yaml"), "# Written by tools/build.js from assets/js/data.js. Do not edit.\n" +
     JSON.stringify({ name: SITE.name, papers: rmPapers }, null, 2) + "\n");
-  const tmp = fs.mkdtempSync(path.join(require("os").tmpdir(), "rmap-"));
-  const r = require("child_process").spawnSync("python3", [path.join(RM, "build.py"), "--papers", path.join(RM, "papers.yaml"),
-    "--themes", path.join(RM, "themes.yaml"), "--out", tmp], { encoding: "utf8" });
-  if (r.status !== 0) throw new Error("research map: " + (r.stdout + r.stderr).trim());
-  fs.copyFileSync(path.join(tmp, "research-map.js"), path.join(ROOT, "assets", "js", "research-map.js"));
-  fs.rmSync(tmp, { recursive: true, force: true });
-  console.log("Research map: " + r.stdout.trim().split(" -> ")[0]);
+  const run = args => {
+    const r = require("child_process").spawnSync("python3", args, { encoding: "utf8" });
+    if (r.status !== 0) throw new Error("research map: " + (r.stdout + r.stderr).trim());
+    return r.stdout.trim();
+  };
+  /* second map: groups found by clustering the words of the titles and abstracts (cluster.py) */
+  const groups = run([path.join(RM, "cluster.py"), path.join(RM, "papers.yaml"), path.join(RM, "themes.yaml"), path.join(RM, "themes-auto.yaml")]);
+  for (const [themes, out] of [["themes.yaml", "research-map.js"], ["themes-auto.yaml", "research-map-auto.js"]]) {
+    const tmp = fs.mkdtempSync(path.join(require("os").tmpdir(), "rmap-"));
+    const msg = run([path.join(RM, "build.py"), "--papers", path.join(RM, "papers.yaml"), "--themes", path.join(RM, themes), "--out", tmp]);
+    fs.copyFileSync(path.join(tmp, "research-map.js"), path.join(ROOT, "assets", "js", out));
+    fs.rmSync(tmp, { recursive: true, force: true });
+    console.log(`Research map (${themes}): ` + msg.split(" -> ")[0]);
+  }
+  console.log("Clusters: " + groups);
 }
 
 /* Version the CSS and JS links so browsers fetch the new files after each change */
 const crypto = require("crypto");
 const ver = f => crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 8);
-const ASSETS = ["assets/js/data.js", "assets/js/main.js", "assets/js/research-map.js", "assets/css/style.css"];
+const ASSETS = ["assets/js/data.js", "assets/js/main.js", "assets/js/research-map.js", "assets/js/research-map-auto.js", "assets/css/style.css"];
 const stamp = file => {
   const f = path.join(ROOT, file); let html = fs.readFileSync(f, "utf8");
   for (const a of ASSETS) html = html.replace(new RegExp(`(["'])${a.replace(/[.]/g, "\\.")}(\\?v=[0-9a-f]+)?\\1`, "g"), `$1${a}?v=${ver(a)}$1`);

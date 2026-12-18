@@ -1,0 +1,26 @@
+# Written by cluster.py from papers.yaml: groups found from the words of the titles and abstracts.
+# 5 groups, mean silhouette 0.23. Do not edit; edit themes.yaml for the hand-made map.
+layout: bubbles
+timeline: switch
+
+themes:
+  - name: "Revolution, regime, survival"
+    color: '#1f5f8b'
+    papers: [democracy-entre-nous, propagandists-after-revolution, power-diversification-and-elite-survival]
+  - name: "Trust, party, citizens"
+    color: '#a0522d'
+    papers: [blaming-parties-for-inequality, assassination-during-transition, distributive-performance-and-trust]
+  - name: "Networks, education, elite"
+    color: '#5f7f3a'
+    papers: [gender-informational-inequality, intramural-extramural-divide, long-run]
+  - name: "Sampling, network-based, elite interview"
+    color: '#6a5a9a'
+    papers: [qmmr2025-sampling, sample-elites]
+  - name: "Contract, equilibrium, open"
+    color: '#8a6d1e'
+    papers: [founding-elections-after-civil-war, cost-inequality-persistence]
+
+add:
+  - [sample-elites, qmmr2025-sampling, "short version of the same paper"]
+
+ignore_words: [argue, article, data, evidence, find, paper, political, politics, tunisia, tunisian, tunisias]
