@@ -225,3 +225,7 @@ nav.main{gap:1.3rem}
 
 .psec{margin-top:2rem}
 .pub p{margin:0 0 .3rem}
+
+/* Research map */
+.map-note{margin:0 0 1rem;max-width:70ch}
+.map-credit{font-size:.8rem;margin-top:.6rem}

@@ -12,6 +12,9 @@ A plain static site with five pages (About me, Papers, Dissertation, Data, News)
 ## After editing
 Run `node tools/build.js` from this folder, then commit. It writes a page for each paper in `papers/` (without PDF links or Google Scholar tags), refreshes page descriptions and link previews, updates `sitemap.xml`, and pre-renders every page so search engines see the content. A paper gets its own page when it has a `page:` name in `data.js`. If you edit `data.js` directly on GitHub, visitors still see the change at once; the search-engine version updates the next time the build runs.
 
+## Research map
+The map on the home page is made with [research-map](https://github.com/xuyiqing/research-map) by Yiqing Xu (MIT licence; a copy is in `tools/research-map/`). `node tools/build.js` writes its list of papers from `data.js` and rebuilds `assets/js/research-map.js` (needs Python with `pyyaml`). To change the themes or which papers sit in two of them, edit `tools/research-map/themes.yaml`; a new paper must be added there too, or the build stops and says which paper has no theme.
+
 ## Abstracts
 The abstracts are copied from the PDFs on papers.mohameddhiahammami.com (listed in `tools/pdf-sources.json`, not linked from the site). A GitHub Action checks every Monday and updates the site when a PDF's abstract changes; you can also run it from the repository's Actions tab ("Sync abstracts with PDFs" → Run workflow), or locally with `python3 tools/sync_abstracts.py --write` followed by `node tools/build.js`. When you add a new paper, add its page name and PDF address to `tools/pdf-sources.json`.
 

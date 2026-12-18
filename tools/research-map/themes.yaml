@@ -1,0 +1,28 @@
+# Themes of the research map on the home page (made with https://github.com/xuyiqing/research-map).
+# papers.yaml is written from assets/js/data.js by tools/build.js; edit only this file by hand.
+# Keys are the paper page names in data.js (page: ...), plus qmmr2025-sampling, long-run and
+# cost-inequality-persistence. Every paper goes under papers: of exactly one theme; also: places it
+# where two circles overlap.
+layout: overlap
+timeline: switch
+
+themes:
+  - name: Inequality
+    color: '#1f5f8b'
+    papers: [blaming-parties-for-inequality, distributive-performance-and-trust,
+             founding-elections-after-civil-war, cost-inequality-persistence]
+    also: [gender-informational-inequality, democracy-entre-nous]
+  - name: Elites
+    color: '#a0522d'
+    papers: [power-diversification-and-elite-survival, gender-informational-inequality, sample-elites,
+             qmmr2025-sampling, intramural-extramural-divide, long-run]
+    also: [propagandists-after-revolution]
+  - name: Revolution
+    color: '#5f7f3a'
+    papers: [democracy-entre-nous, propagandists-after-revolution, assassination-during-transition]
+    also: [power-diversification-and-elite-survival, cost-inequality-persistence, long-run]
+
+add:
+  - [sample-elites, qmmr2025-sampling, short version of the same paper]
+
+ignore_words: [tunisia, tunisian, tunisias, political, politics, paper, article, argue, find, evidence, data]

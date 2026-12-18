@@ -9,7 +9,7 @@ const ROOT = path.resolve(__dirname, "..");
 const BASE = "https://mohameddhiahammami.com/";
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/js/data.js"), "utf8"), ctx);
-const { SITE, PAPERS, CHAPTERS } = ctx.window;
+const { SITE, PAPERS, CHAPTERS, PUBLICATIONS = [] } = ctx.window;
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const json = o => JSON.stringify(o, null, 2).replace(/</g, "\\u003c");
 const IMAGE = BASE + SITE.photo;
@@ -98,10 +98,36 @@ ${urls.map(u => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join(
 `);
 fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: ${BASE}sitemap.xml\n`);
 
+/* Research map on the home page (https://github.com/xuyiqing/research-map, MIT licence):
+   papers.yaml is written from data.js; tools/research-map/themes.yaml groups the papers. */
+{
+  const RM = path.join(ROOT, "tools", "research-map");
+  const clean = t => t.replace(/^Paper One \(JMP\):\s*/, "");
+  const item = (key, p, extra) => ({ key, title: clean(p.title), authors: [SITE.name], abstract: p.abstract, ...extra });
+  const rmPapers = [
+    ...PUBLICATIONS.map(p => ({ key: "qmmr2025-sampling", title: p.title, authors: [SITE.name], year: +p.year, status: "published",
+      venue: `${p.venue} ${p.details || ""}`.trim(), url: p.url, abstract: p.note })),
+    ...PAPERS.filter(p => p.page).map(p => item(p.page, p, { year: +YEAR, status: "working", venue: "Working paper", url: `papers/${p.page}.html` })),
+    ...CHAPTERS.map(c => item(c.page || (/long run/i.test(c.title) ? "long-run" : "cost-inequality-persistence"), c,
+      { year: +YEAR, status: "working", venue: /JMP/.test(c.title) ? "Job market paper" : "Dissertation chapter",
+        url: c.page ? `papers/${c.page}.html` : "dissertation.html" }))
+  ];
+  if (PUBLICATIONS.length > 1) throw new Error("tools/build.js: give each publication its own key in the research map");
+  fs.writeFileSync(path.join(RM, "papers.yaml"), "# Written by tools/build.js from assets/js/data.js. Do not edit.\n" +
+    JSON.stringify({ name: SITE.name, papers: rmPapers }, null, 2) + "\n");
+  const tmp = fs.mkdtempSync(path.join(require("os").tmpdir(), "rmap-"));
+  const r = require("child_process").spawnSync("python3", [path.join(RM, "build.py"), "--papers", path.join(RM, "papers.yaml"),
+    "--themes", path.join(RM, "themes.yaml"), "--out", tmp], { encoding: "utf8" });
+  if (r.status !== 0) throw new Error("research map: " + (r.stdout + r.stderr).trim());
+  fs.copyFileSync(path.join(tmp, "research-map.js"), path.join(ROOT, "assets", "js", "research-map.js"));
+  fs.rmSync(tmp, { recursive: true, force: true });
+  console.log("Research map: " + r.stdout.trim().split(" -> ")[0]);
+}
+
 /* Version the CSS and JS links so browsers fetch the new files after each change */
 const crypto = require("crypto");
 const ver = f => crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 8);
-const ASSETS = ["assets/js/data.js", "assets/js/main.js", "assets/css/style.css"];
+const ASSETS = ["assets/js/data.js", "assets/js/main.js", "assets/js/research-map.js", "assets/css/style.css"];
 const stamp = file => {
   const f = path.join(ROOT, file); let html = fs.readFileSync(f, "utf8");
   for (const a of ASSETS) html = html.replace(new RegExp(`(["'])${a.replace(/[.]/g, "\\.")}(\\?v=[0-9a-f]+)?\\1`, "g"), `$1${a}?v=${ver(a)}$1`);
@@ -120,7 +146,12 @@ const stamp = file => {
     page.removeAllListeners("pageerror"); page.on("pageerror", e => errors.push(e.message));
     await page.goto("file://" + f, { waitUntil: "load" });
     if (errors.length) throw new Error(`${file}: ${errors.join("; ")}`);
-    const out = (await page.evaluate(() => document.documentElement.outerHTML)).replace(/\s+<\/body>/, "\n</body>").replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, "\n\n");
+    const out = (await page.evaluate(() => {
+      /* the research map draws itself in the browser: save its empty slot, not the drawing */
+      document.getElementById("rmap-style")?.remove();
+      document.querySelectorAll("[data-research-map]").forEach(b => { b.innerHTML = ""; b.removeAttribute("data-rmap-done"); b.classList.remove("rmap"); if (!b.className) b.removeAttribute("class"); });
+      return document.documentElement.outerHTML;
+    })).replace(/\s+<\/body>/, "\n</body>").replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, "\n\n");
     fs.writeFileSync(f, "<!DOCTYPE html>\n" + out + "\n");
   }
   await browser.close();
