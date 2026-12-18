@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://mohameddhiahammami.com/">
 <meta property="og:image" content="https://mohameddhiahammami.com/assets/img/profile.jpg">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="assets/css/style.css?v=b28d5bea">
+<link rel="stylesheet" href="assets/css/style.css?v=85de297f">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -78,13 +78,19 @@
 <section class="sec">
   <div class="head"><h2>Research map</h2></div>
   <p class="muted map-note">Each dot is a paper. Papers that speak to two fields sit where their circles overlap. Point at a dot for its title and related papers, or click it for the abstract.</p>
-  <h3 class="map-sub">By APSA division</h3>
-  <div data-research-map=""></div>
-  <script src="assets/js/research-map-apsa.js?v=e1f0d7bf"></script>
-  <h3 class="map-sub">By JEL code</h3>
-  <p class="muted map-note">Journal of Economic Literature codes: D63 Equity, Justice, Inequality; D74 Conflict; Revolutions; D85 Network Formation and Analysis.</p>
-  <div data-research-map=""></div>
-  <script src="assets/js/research-map-jel.js?v=37661f25"></script>
+  <div class="map-switch" role="tablist" aria-label="Classification">
+    <button type="button" role="tab" id="tab-apsa" aria-controls="panel-apsa" aria-selected="true">APSA divisions</button>
+    <button type="button" role="tab" id="tab-jel" aria-controls="panel-jel" aria-selected="false">JEL codes</button>
+  </div>
+  <div class="map-panel" id="panel-apsa" role="tabpanel" aria-labelledby="tab-apsa">
+    <div data-research-map=""></div>
+    <script src="assets/js/research-map-apsa.js?v=e1f0d7bf"></script>
+  </div>
+  <div class="map-panel" id="panel-jel" role="tabpanel" aria-labelledby="tab-jel" hidden="">
+    <p class="muted map-note">Journal of Economic Literature codes: D63 Equity, Justice, Inequality; D74 Conflict; Revolutions; D85 Network Formation and Analysis.</p>
+    <div data-research-map=""></div>
+    <script src="assets/js/research-map-jel.js?v=37661f25"></script>
+  </div>
   <p class="muted map-credit">Maps made with <a href="https://github.com/xuyiqing/research-map">research-map</a> by Yiqing Xu.</p>
 </section>
 </main>
@@ -93,5 +99,5 @@
     <span><a href="mailto:mhammami@syr.edu">mhammami[at]syr[dot]edu</a> · Syracuse, NY</span>
   </div></footer>
 <script src="assets/js/data.js?v=d47dede1"></script>
-<script src="assets/js/main.js?v=2ab1cfd5"></script>
+<script src="assets/js/main.js?v=55fc3ecb"></script>
 </body></html>

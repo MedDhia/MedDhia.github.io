@@ -100,6 +100,14 @@
     if (dlg) dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest(".close")) dlg.close(); });
   }
 
+  /* Research map: APSA / JEL switch */
+  const tabs = document.querySelectorAll(".map-switch [role=tab]");
+  tabs.forEach(t => t.addEventListener("click", () => tabs.forEach(u => {
+    const on = u === t;
+    u.setAttribute("aria-selected", on);
+    document.getElementById(u.getAttribute("aria-controls")).hidden = !on;
+  })));
+
   fill("datasets", (window.DATASETS || []).map(d => `<div class="item">${d.image ? `<img class="thumb" src="${esc(d.image)}" alt="">` : ""}<div><h3><a href="${esc(d.url)}">${esc(d.name)}</a></h3><p>${esc(d.text)}</p></div></div>`).join(""));
   document.querySelectorAll("[data-email]").forEach(a => { a.href = "mailto:" + S.email; a.textContent = S.emailShown; });
 }
