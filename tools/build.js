@@ -120,8 +120,7 @@ fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisall
     if (r.status !== 0) throw new Error("research map: " + (r.stdout + r.stderr).trim());
     return r.stdout.trim();
   };
-  /* second map: each paper in the APSA division whose vocabulary it uses most (apsa.py) */
-  const groups = run([path.join(RM, "apsa.py"), path.join(RM, "papers.yaml"), path.join(RM, "themes.yaml"), path.join(RM, "themes-apsa.yaml")]);
+  /* second map: the papers by APSA division, classified by hand in themes-apsa.yaml */
   for (const [themes, out] of [["themes.yaml", "research-map.js"], ["themes-apsa.yaml", "research-map-apsa.js"]]) {
     const tmp = fs.mkdtempSync(path.join(require("os").tmpdir(), "rmap-"));
     const msg = run([path.join(RM, "build.py"), "--papers", path.join(RM, "papers.yaml"), "--themes", path.join(RM, themes), "--out", tmp]);
@@ -129,7 +128,6 @@ fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisall
     fs.rmSync(tmp, { recursive: true, force: true });
     console.log(`Research map (${themes}): ` + msg.split(" -> ")[0]);
   }
-  console.log("APSA divisions: " + groups);
 }
 
 /* Version the CSS and JS links so browsers fetch the new files after each change */

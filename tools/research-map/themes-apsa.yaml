@@ -1,23 +1,28 @@
-# Written by apsa.py from papers.yaml: each paper in the APSA division whose vocabulary it uses most.
-# Do not edit; change DIVISIONS in apsa.py, or edit themes.yaml for the hand-made map.
-layout: bubbles
+# Second research map on the home page: the papers by APSA division (names from the 2025 APSA
+# Annual Meeting). Classified by hand from the abstracts; edit freely. A paper goes under papers: of
+# its main division, and under also: of a second one when it speaks to both (it then sits where the
+# two circles overlap). Layout overlap allows at most three divisions.
+layout: overlap
 timeline: switch
 
 themes:
-  - name: "Class and Inequality"
+  - name: Class and Inequality
     color: '#1f5f8b'
-    papers: [gender-informational-inequality, distributive-performance-and-trust, intramural-extramural-divide, founding-elections-after-civil-war, long-run]
-  - name: "Democracy & Autocracy"
+    papers: [democracy-entre-nous, blaming-parties-for-inequality, distributive-performance-and-trust,
+             founding-elections-after-civil-war, intramural-extramural-divide, cost-inequality-persistence,
+             long-run]
+    also: [gender-informational-inequality]
+  - name: Democracy & Autocracy
     color: '#a0522d'
-    papers: [propagandists-after-revolution, power-diversification-and-elite-survival, cost-inequality-persistence]
-  - name: "Political Organizations and Parties"
+    papers: [power-diversification-and-elite-survival, propagandists-after-revolution,
+             assassination-during-transition]
+    also: [democracy-entre-nous, founding-elections-after-civil-war, cost-inequality-persistence]
+  - name: Political Networks
     color: '#5f7f3a'
-    papers: [democracy-entre-nous, blaming-parties-for-inequality, assassination-during-transition]
-  - name: "Qualitative Methods"
-    color: '#6a5a9a'
-    papers: [qmmr2025-sampling, sample-elites]
+    papers: [gender-informational-inequality, sample-elites, qmmr2025-sampling]
+    also: [power-diversification-and-elite-survival, long-run]
 
 add:
-  - [sample-elites, qmmr2025-sampling, "short version of the same paper"]
+  - [sample-elites, qmmr2025-sampling, short version of the same paper]
 
-ignore_words: [argue, article, data, evidence, find, paper, political, politics, tunisia, tunisian, tunisias]
+ignore_words: [tunisia, tunisian, tunisias, political, politics, paper, article, argue, find, evidence, data]
