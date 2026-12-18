@@ -1,0 +1,30 @@
+# Home page map 2: the papers by JEL code (Journal of Economic Literature classification).
+# Classified by hand from the abstracts; edit freely. Names are short forms of the JEL titles:
+#   D63 Equity, Justice, Inequality, and Other Normative Criteria and Measurement
+#   D74 Conflict; Conflict Resolution; Alliances; Revolutions
+#   D85 Network Formation and Analysis: Theory
+# A paper goes under papers: of its main code, and under also: of a second one when it speaks to both.
+layout: overlap
+timeline: switch
+
+themes:
+  - name: D63 Inequality
+    color: '#1f5f8b'
+    papers: [democracy-entre-nous, blaming-parties-for-inequality, distributive-performance-and-trust,
+             founding-elections-after-civil-war, intramural-extramural-divide, cost-inequality-persistence,
+             long-run]
+    also: [gender-informational-inequality]
+  - name: D74 Conflict and Revolutions
+    color: '#a0522d'
+    papers: [power-diversification-and-elite-survival, propagandists-after-revolution,
+             assassination-during-transition]
+    also: [democracy-entre-nous, founding-elections-after-civil-war, cost-inequality-persistence]
+  - name: D85 Networks
+    color: '#5f7f3a'
+    papers: [gender-informational-inequality, sample-elites, qmmr2025-sampling]
+    also: [power-diversification-and-elite-survival, long-run]
+
+add:
+  - [sample-elites, qmmr2025-sampling, short version of the same paper]
+
+ignore_words: [tunisia, tunisian, tunisias, political, politics, paper, article, argue, find, evidence, data]
