@@ -205,7 +205,7 @@ window.NEWS = [
   { date: "2026-12-08", dateText: "December 8, 2026", event: "AI in Social Science Methodology Conference, AI Lab, SGH Warsaw School of Economics (online)", place: "Online",
     title: "Seeing the Rich from the Sky",
     paper: "democracy-entre-nous",
-    text: "Presented how I use machine learning to detect rich neighborhoods, part of my paper “A Democracy Entre-Nous: Upper-Class Vote After Revolution”.",
+    text: "A methods presentation of the data collection for my paper “A Democracy Entre-Nous: Upper-Class Vote After Revolution”: how to use neural networks and pre-trained models to identify high-income neighborhoods in satellite imagery.",
     photos: [
       { src: "assets/img/news/sgh2026-certificate.jpg", caption: "Certificate of participation, SGH AI Lab", pos: "center 40%" }
     ] },
