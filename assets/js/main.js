@@ -82,16 +82,27 @@
   if (window.NEWS && document.getElementById("news-feed")) {
     const MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
     const when = d => { const [y, m, day] = d.split("-"); return [day ? +day : "", m ? MON[+m - 1] : "", y].filter(Boolean).join(" "); };
+    /* a paper's title links to its own page (or the dissertation page for a chapter without one);
+       other links (workshop sites) are kept; "paper" names the page when the title differs */
+    const pageOf = {};
+    [...(window.PAPERS || []), ...(window.CHAPTERS || [])].forEach(p => {
+      pageOf[p.title.replace(/^Paper One \(JMP\):\s*/, "").toLowerCase()] = p.page ? `papers/${p.page}.html` : "dissertation.html";
+    });
+    const linkFor = (t, n) => {
+      if (n.paper) return `papers/${n.paper}.html`;
+      if (n.link && n.link !== "papers.html") return n.link;
+      return pageOf[String(t).replace(/\s*\(job market paper\)$/i, "").toLowerCase()] || "";
+    };
     const dated = NEWS.filter(n => n.date).sort((a, b) => b.date.localeCompare(a.date));
     const undated = NEWS.filter(n => !n.date);
     const pics = n => n.photos && n.photos.length ? `<div class="pics n${n.photos.length === 4 ? 2 : Math.min(n.photos.length, 3)}">${n.photos.map((p, i) =>
       `<button type="button" class="pic" data-src="${esc(p.src)}" data-cap="${esc(p.caption || "")}" aria-label="Enlarge photo ${i + 1}"><img src="${esc(p.src)}" alt="${esc(p.caption || n.event)}" loading="lazy"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ""}></button>`).join("")}</div>` : "";
     fill("news-feed", dated.map(n => `<article class="news-item">
       <div class="nmeta"><time>${esc(n.dateText || when(n.date))}</time>${n.place ? `<span>${esc(n.place)}</span>` : ""}</div>
-      <div class="nbody">${n.title || n.titles ? `<p class="nevent">${esc(n.event)}</p>${(n.titles || [n.title]).map(t => `<h2>${n.link ? `<a href="${esc(n.link)}">${esc(t)}</a>` : esc(t)}</h2>`).join("")}` : `<h2>${esc(n.event)}</h2>`}
+      <div class="nbody">${n.title || n.titles ? `<p class="nevent">${esc(n.event)}</p>${(n.titles || [n.title]).map(t => { const u = linkFor(t, n); return `<h2>${u ? `<a href="${esc(u)}">${esc(t)}</a>` : esc(t)}</h2>`; }).join("")}` : `<h2>${esc(n.event)}</h2>`}
       ${n.text ? `<p>${esc(n.text)}</p>` : ""}${pics(n)}</div></article>`).join(""));
     fill("news-more", undated.length ? `<h2>Earlier presentations</h2><ul class="press">${undated.map(n =>
-      `<li><time></time><span><b>${esc(n.event)}</b><a href="papers.html">${esc(n.title)}</a></span></li>`).join("")}</ul>` : "");
+      `<li><time></time><span><b>${esc(n.event)}</b>${linkFor(n.title, n) ? `<a href="${esc(linkFor(n.title, n))}">${esc(n.title)}</a>` : esc(n.title)}</span></li>`).join("")}</ul>` : "");
     const dlg = document.getElementById("lightbox");
     document.addEventListener("click", e => {
       const b = e.target.closest(".pic"); if (!b || !dlg) return;
