@@ -211,7 +211,7 @@ window.NEWS = [
     ] },
   { date: "2024-07", dateText: "Summer 2024", event: "ICPSR Summer Program in Quantitative Methods of Social Research", place: "University of Michigan, Ann Arbor",
     title: "ICPSR Summer Program 2024",
-    link: "https://www.icpsr.umich.edu/sites/sumprog/",
+    link: "https://www.icpsr.umich.edu/sites/icpsr/sumprog/about",
     text: "Trained in quantitative methods at the ICPSR Summer Program.",
     photos: [
       { src: "assets/img/news/icpsr2024-class.jpg", caption: "In class at the ICPSR Summer Program" },
@@ -229,7 +229,7 @@ window.NEWS = [
     ] },
   { date: "2021-09", dateText: "September 30 – October 3, 2021", event: "APSA Annual Meeting & Exhibition", place: "Seattle, WA",
     title: "APSA 2021: Promoting Pluralism",
-    text: "My first in-person conference after COVID.",
+    text: "My first in-person conference after COVID. Presented the preliminary elite network visualizations of the data I collected for my dissertation.",
     photos: [
       { src: "assets/img/news/apsa2021-badge.jpg", caption: "My badge for APSA 2021, Seattle" },
       { src: "assets/img/news/apsa2021-convention.jpg", caption: "Washington State Convention Center, Seattle" },
