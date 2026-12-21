@@ -73,6 +73,7 @@
   fill("chapters", (window.CHAPTERS || []).map(c => `<article class="paper">
     <h3>${c.page ? `<a href="${esc(pageUrl(c))}">${esc(c.title)}</a>` : c.pdf ? `<a href="${esc(c.pdf)}">${esc(c.title)}</a>` : esc(c.title)}</h3>
     ${c.presented ? `<p class="muted pres">Presented at: ${esc(c.presented)}</p>` : ""}
+    ${c.extra ? `<p class="pres"><a href="${esc(c.extra.url)}">${esc(c.extra.label)}</a></p>` : ""}
     <p>${esc(c.abstract)}</p></article>`).join(""));
 
   /* Data */
