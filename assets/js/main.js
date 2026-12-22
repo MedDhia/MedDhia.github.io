@@ -81,7 +81,8 @@
     <h3>${c.page ? `<a href="${esc(pageUrl(c))}">${esc(c.title)}</a>` : c.pdf ? `<a href="${esc(c.pdf)}">${esc(c.title)}</a>` : esc(c.title)}</h3>
     ${c.presented ? `<p class="muted pres">Presented at: ${esc(c.presented)}</p>` : ""}
     ${c.extra ? `<p class="pres"><a href="${esc(c.extra.url)}">${esc(c.extra.label)}</a></p>` : ""}
-    <p>${esc(c.abstract)}</p></article>`).join(""));
+    <p>${esc(c.abstract)}</p>
+    ${c.figure ? `<figure class="chfig"><a href="${esc(c.figure.src)}"><img src="${esc(c.figure.src)}" alt="${esc(c.figure.caption)}" loading="lazy"></a><figcaption>${esc(c.figure.caption)}</figcaption></figure>` : ""}</article>`).join(""));
 
   /* Data */
   fill("packages", (window.PACKAGES || []).map(p => `<div class="item">${p.logo ? `<img class="logo" src="${esc(p.logo)}" alt="${esc(p.name)} logo">` : ""}<div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></div></div>`).join(""));
