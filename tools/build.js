@@ -108,7 +108,7 @@ fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisall
     ...PUBLICATIONS.map(p => ({ key: "qmmr2025-sampling", title: p.title, authors: [SITE.name], year: +p.year, status: "published",
       venue: `${p.venue} ${p.details || ""}`.trim(), url: p.url, abstract: p.note })),
     ...PAPERS.filter(p => p.page).map(p => item(p.page, p, { year: +YEAR, status: "working", venue: "Working paper", url: `papers/${p.page}.html` })),
-    ...CHAPTERS.map(c => item(c.page || (/long run/i.test(c.title) ? "long-run" : "cost-inequality-persistence"), c,
+    ...CHAPTERS.map(c => item(c.page || (/long run|aristocratic persistence/i.test(c.title) ? "long-run" : "cost-inequality-persistence"), c,
       { year: +YEAR, status: "working", venue: /JMP/.test(c.title) ? "Job market paper" : "Dissertation chapter",
         url: c.page ? `papers/${c.page}.html` : "dissertation.html" }))
   ];

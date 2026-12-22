@@ -103,8 +103,8 @@ window.PAPERS = [
 /* Dissertation chapters, in display order. */
 window.CHAPTERS = [
   {
-    title: "In the long run ... they're still there",
-    abstract: "Radical post-colonial African and Arab republican movements of the mid-twentieth century abolished monarchies, confiscated colonial-era elites’ property and purged them. But did they change the social composition of elite networks? This paper contributes to the literature on inequality trends in the Global South, and brings in the network dimension of elite persistence. Using novel data from Tunisia (19th–21st century), where old elites faced repetitive attacks, I show that holders of their surnames remain over-represented in over a dozen power domains. Although their advantage over the general population has worn down, today’s economic elite network’s core–periphery structure reflects its persistence. Many surnames of the pre-1956 marriage network are absent from its core, but the resilient ones represent two thirds of it, and old surnames’ over-representation increases closer to the centre. Families allied directly with the monarch’s family reach it 3.5 times as often as those at the old network’s edge."
+    title: "Post-Monarchical Aristocratic Persistence",
+    abstract: "I ask whether the pre-independence aristocratic elites preserved their privileges after four waves of attacks targeting them between the abolition of the monarchy and the reversal of the 2011 revolutionary uprising. Following rare surnames through several elite rosters, I find that aristocratic families managed to preserve their privileges, remaining over-represented in almost every elite group, and that their advantage persists longest where incumbents have discretion over political selection, decays faster where entry requires examinations, and falls to parity where new rulers rewrite the selection procedure. Surnames linked to tribal groups repressed under Ottoman and French rule show the mirror image, a deficit that narrows at the same rates in each elite group."
   },
   {
     title: "Paper One (JMP): Power Diversification and Elite Survival",
@@ -115,7 +115,7 @@ window.CHAPTERS = [
   },
   {
     title: "The Cost of Post-Revolutionary Inequality Persistence",
-    abstract: "Why do citizens support the reversal of costly democratic revolutions? Looking at the case of Tunisia (2011–2021), this paper contributes to the literature on revolutionary outcomes, and brings in the demand side of counterrevolution. I argue that revolution breaks the social contract to move to a more egalitarian institutional equilibrium. However, when new rules fail to meet revolutionary expectations, inequality-averse citizens become more open to new extra-institutional solutions: militarized coups. Using parliamentary voting and debate records (1989–2026), survey data (Arab Barometer (2011–2018), World Values Survey 2019), census data (2014 and 2024), and satellite nighttime lights (1994–2020), I show that the 2011 revolution transformed inequality and marginalization into a salient topic but failed to meet the egalitarian goals of the revolution. However, using a Synthetic Control method, I show that the 2011 regime change failed to causally reduce them, which explains the progressive worsening of public satisfaction with government performance in inequality reduction. Ultimately, by 2019, citizens who expect the state to reduce inequality had become more open to a militarized coup. The 2021 militarized coup closing the democratic parenthesis would then be a response to a popular demand for such a “corrective” action."
+    abstract: "I look at the cost of inequality persistence, asking what happened when rising elites failed to build an egalitarian contract in the aftermath of a revolution with egalitarian goals. Looking at parliamentary speeches, I find that the 2011 revolution in Tunisia made the question of inequality more salient. However, elected representatives from a privileged background, whether they represented constituencies of coastal cities or held aristocratic surnames, are less likely to align with egalitarian demands. Using census data and nighttime lights, I find no detectable fall in regional inequality after 2011, which helps explain both persistently high public dissatisfaction with the performance of governments in reducing inequality and, by 2019, a greater openness to a militarized “corrective coup” among citizens expecting the state to equalize incomes."
   }
 ];
 
@@ -199,7 +199,7 @@ window.NEWS = [
     ] },
   { date: "2026-12", dateText: "December 2026", event: "Wesleyan University (online)", place: "Online",
     title: "In the long run ... they're still there",
-    link: "papers.html",
+    link: "dissertation.html",
     text: "Presented my research on elite persistence.",
     photos: [] },
   { date: "2026-12-08", dateText: "December 8, 2026", event: "AI in Social Science Methodology Conference, AI Lab, SGH Warsaw School of Economics (online)", place: "Online",
