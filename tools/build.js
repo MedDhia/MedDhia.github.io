@@ -43,7 +43,7 @@ const PAGES = {
     knowsAbout: ["Comparative politics", "Security studies", "Inequality", "Political elites", "Revolution", "Social network analysis", "Tunisia", "Middle East and North Africa"],
     sameAs: Object.entries(SITE.links).filter(([k]) => !/maxwell/i.test(k)).map(([, u]) => u)
   })}\n</script>` },
-  "papers.html": { title: `Papers · ${SITE.name}`, desc: `Working papers by ${SITE.name} on inequality, elites, revolution, political trust and elite networks, with abstracts.` },
+  "papers.html": { title: `Papers · ${SITE.name}`, desc: `Dissertation and working papers by ${SITE.name} on inequality, elites, revolution, political trust and elite networks, with abstracts.` },
   "dissertation.html": { title: `Dissertation · ${SITE.name}`, desc: `${SITE.name}'s dissertation: why revolutions that promise a more egalitarian order so often end in restored hierarchy, with evidence from Tunisia.` },
   "data.html": { title: `Data · ${SITE.name}`, desc: `Original datasets and R packages by ${SITE.name} on elites, censuses and subnational inequality.` },
   "news.html": { title: `News · ${SITE.name}`, desc: `Conferences, workshops and talks where ${SITE.name} presented research.` },
