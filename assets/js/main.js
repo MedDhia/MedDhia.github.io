@@ -70,6 +70,13 @@
     <p>${esc(p.authors)}. ${esc(p.year)}. “${p.url ? `<a href="${esc(p.url)}">${esc(p.title)}</a>` : esc(p.title)}.” <i>${esc(p.venue)}</i>${p.details ? " " + esc(p.details) : ""}.</p>
     ${p.note ? `<p class="muted pres">${esc(p.note).replace(/\{(.+?)\}/, (_, t) => p.noteLink ? `“<a href="${esc(p.noteLink)}">${t}</a>”` : `“${t}”`)}</p>` : ""}
   </article>`).join(""));
+  /* the dissertation's three papers, listed on the Papers page under their final titles */
+  fill("diss-papers", (window.CHAPTERS || []).map(c => `<article class="paper">
+    <h3><a href="${esc(c.page ? pageUrl(c) : "dissertation.html")}">${esc(c.title.replace(/^Paper One \(JMP\):\s*/, ""))}</a></h3>
+    <p class="muted pres">${c.page ? "Job market paper · " : ""}Dissertation paper, <i>Revolution without Reallocation</i></p>
+    ${c.presented ? `<p class="muted pres">Presented at: ${esc(c.presented)}</p>` : ""}
+    <details><summary>Abstract</summary><p>${esc(c.abstract)}</p></details>
+  </article>`).join(""));
   fill("chapters", (window.CHAPTERS || []).map(c => `<article class="paper">
     <h3>${c.page ? `<a href="${esc(pageUrl(c))}">${esc(c.title)}</a>` : c.pdf ? `<a href="${esc(c.pdf)}">${esc(c.title)}</a>` : esc(c.title)}</h3>
     ${c.presented ? `<p class="muted pres">Presented at: ${esc(c.presented)}</p>` : ""}
